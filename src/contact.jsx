@@ -1,25 +1,53 @@
-import React, { useState } from 'react'; // 1. useState import karein
+import { useNavigate } from "react-router";
+import { useState } from 'react';
 
 function Contact() {
-  // 2. Message ke liye state
-  const [message, setMessage] = useState(""); 
-  const [messageColor, setMessageColor] = useState("");
 
-  // 3. Form submit handle karne ka function
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const [Name, setName] = useState("");
+  const [Email, setEmail] = useState("");
+  const [Comments, setComments] = useState("");
+  const navigate = useNavigate();
 
-    // Success message set
-    setMessage("Thank you for contacting me!");
-    setMessageColor("green");
+  const connect = async (e) => {
+    e.preventDefault();  // Form ko submit hone se rokta hai
 
-    // Form reset karne ke liye
-    e.target.reset();
+    // Validation check
+    if (!Name.trim() || !Email.trim() || !Comments.trim()) {
+      alert("❌ Please fill all fields");
+      return;
+    }
 
-    // 2 seconds baad message hatane ke liye
-    setTimeout(() => {
-      setMessage("");
-    }, 2000);
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(Email)) {
+      alert("❌ Please enter a valid email");
+      return;
+    }
+
+    const url = "https://hrt-server.onrender.com/HRT-Contact/";
+
+    try {
+      let response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ Name, Email, Comments }),
+      });
+
+      if (response.ok) {
+        alert("✅ Thank you for contacting us!");
+        // Form fields ko clear karo
+        setName("");
+        setEmail("");
+        setComments("");
+        navigate("/");
+      } else {
+        const error = await response.json();
+        alert("❌ " + error.error);
+      }
+    } catch (error) {
+      console.error("Network error:", error);
+      alert("❌ Network error. Please try again.");
+    }
   };
 
   return (
@@ -31,28 +59,52 @@ function Contact() {
 
       <h2>Contact Form</h2>
 
-      {/* 4. Message yahan display hoga state ke through */}
-      <div id="form-message" style={{ color: messageColor, fontWeight: 'bold' }}>
-        {message}
-      </div>
-
-      <form id="contact-form" className="contact-form" onSubmit={handleSubmit}>
+      <form id="contact-form" className="contact-form" onSubmit={connect}>
         <div className="form-floating">
-          <input type="text" className="form-control" id="floatingInputName" name="name" placeholder="Enter Your Name" required />
+          <input
+            type="text"
+            className="form-control"
+            id="floatingInputName"
+            value={Name}
+            onChange={(e) => setName(e.target.value)}
+            name="name"
+            placeholder="Enter Your Name"
+            required
+          />
           <label htmlFor="floatingInputName">Name</label>
         </div>
-        
+
         <div className="form-floating mb-3">
-          <input type="email" className="form-control" id="floatingInputEmail" name="email" placeholder="name@example.com" required />
+          <input
+            type="email"
+            className="form-control"
+            id="floatingInputEmail"
+            value={Email}
+            onChange={(e) => setEmail(e.target.value)}
+            name="email"
+            placeholder="name@example.com"
+            required
+          />
           <label htmlFor="floatingInputEmail">Email address</label>
         </div>
 
         <div className="form-floating">
-          <textarea className="form-control" id="floatingTextarea" name="description" placeholder="Leave a comment here" style={{ height: '10rem' }} required></textarea>
+          <textarea
+            className="form-control"
+            id="floatingTextarea"
+            value={Comments}
+            onChange={(e) => setComments(e.target.value)}
+            name="description"
+            placeholder="Leave a comment here"
+            style={{ height: '10rem' }}
+            required
+          />
           <label htmlFor="floatingTextarea">Comments</label>
         </div>
 
-        <button type="submit" className="btn btn-outline-success">Send</button>
+        <button type="submit" className="btn btn-outline-success">
+          Send
+        </button>
       </form>
     </section>
   );

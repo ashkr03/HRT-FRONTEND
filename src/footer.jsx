@@ -11,6 +11,9 @@ function Footer() {
             <hr />
             <h5 style={{color: 'white'}}>Our Partners</h5>
             <footer className="row row-cols-1 row-cols-sm-2 row-cols-md-5 py-5 my-5 border-top">
+
+                {/* expedia */}
+
                 <div className="col mb-3">
                     <h5>
                         <img src={EX} alt="oyo" width={130} />
@@ -33,26 +36,26 @@ function Footer() {
                         </li>
                     </ul>
                 </div>
-
+                               {/* ixigo */}
                 <div className="col mb-3">
                     <h5>
                         <img src={IXI} alt="oyo" width={80} />
                     </h5>
                     <ul className="nav flex-column">
                         <li className="nav-item mb-2">
-                            <a href="https://www.agoda.com/en-in/?ds=dkbxVclgXCx2ts3r" target='clank' className="nav-link p-0 text-body-secondary">Home</a>
+                            <a href="https://www.ixigo.com/" target='clank' className="nav-link p-0 text-body-secondary">Home</a>
                         </li>
                         <li className="nav-item mb-2">
-                            <a href="https://www.agoda.com/en-in/info/contact.html?ds=dkbxVclgXCx2ts3r" target='_blank' className="nav-link p-0 text-body-secondary">Support</a>
+                            <a href="https://www.ixigo.com/support" target='_blank' className="nav-link p-0 text-body-secondary">Support</a>
                         </li>
                         <li className="nav-item mb-2">
-                            <a href="https://www.agoda.com/en-in/info/termsofuse.html?ds=dkbxVclgXCx2ts3r" target='blank' className="nav-link p-0 text-body-secondary">Terms Of Use</a>
+                            <a href="https://www.ixigo.com/about/terms-of-use/" target='blank' className="nav-link p-0 text-body-secondary">Terms Of Use</a>
                         </li>
                         <li className="nav-item mb-2">
-                            <a href="https://www.agoda.com/en-in/info/privacy.html?ds=dkbxVclgXCx2ts3r" target='blank' className="nav-link p-0 text-body-secondary">Privacy Policy</a>
+                            <a href="https://www.ixigo.com/about/privacy/" target='blank' className="nav-link p-0 text-body-secondary">Privacy Policy</a>
                         </li>
                         <li className="nav-item mb-2">
-                            <a href="https://www.agoda.com/about-agoda/" target='blank' className="nav-link p-0 text-body-secondary">About</a>
+                            <a href="https://investors.ixigo.com/about/" target='blank' className="nav-link p-0 text-body-secondary">About</a>
                         </li>
                     </ul>
                 </div>
@@ -126,7 +129,7 @@ function Footer() {
             </footer>
 
             <footer className="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
-                <p className="col-md-4 mb-0 text-body-secondary">© 2025 Company, Inc</p>
+                <p className="col-md-4 mb-0 text-body-secondary">© 2025-26 Ashwini Kumar Company, Inc</p>
                 
                     <h5>
                         <img src={Trav} alt="oyo" width={120} />

@@ -1,5 +1,5 @@
-import Intra from './assets/intra.mp4';
-function Gallery() {
+import React from 'react';
+function about() {
     return (
         <div className='about'>
             <h1>About Us - Who We Are</h1>
@@ -19,4 +19,4 @@ function Gallery() {
         </div>
     );
 }
-export default Gallery;
+export default about;
